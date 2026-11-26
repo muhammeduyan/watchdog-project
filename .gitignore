@@ -1,0 +1,16 @@
+# Build outputs
+watchdog
+worker
+build/
+*.o
+*.dSYM/
+
+# Runtime / temporary test logs
+watchdog.log
+*.tmp.log
+tests/tmp_*
+
+# OS / editor artifacts
+.DS_Store
+*.swp
+*~
