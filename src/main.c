@@ -15,7 +15,7 @@ static void print_usage(const char *prog) {
             "Usage: %s [options]\n"
             "Options:\n"
             "  --log <path>        Log file path (default: %s)\n"
-            "  --profile <name>    Worker profile: default | normal-exit | crash-test | stubborn\n"
+            "  --profile <name>    Worker profile: default | normal-exit | stubborn\n"
             "  --interval <sec>    Periodic SIGALRM check interval in seconds (default: %d)\n"
             "  --timeout <sec>     Graceful shutdown timeout before SIGKILL (default: %d)\n"
             "  -h, --help          Show this help message\n",

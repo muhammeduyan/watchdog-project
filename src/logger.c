@@ -60,9 +60,7 @@ int logger_init(const char *log_path) {
 
 void logger_close(void) {
     if (g_log_fd >= 0) {
-        while (close(g_log_fd) < 0 && errno == EINTR) {
-            /* Retry close on EINTR */
-        }
+        (void)close(g_log_fd);
         g_log_fd = -1;
     }
 }

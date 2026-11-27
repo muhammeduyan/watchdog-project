@@ -74,14 +74,6 @@ int main(int argc, char *argv[]) {
         return EXIT_SUCCESS;
     }
 
-    if (strcmp(mode, "crash") == 0) {
-        sleep_interruptible(duration);
-        if (g_stop) {
-            return EXIT_SUCCESS;
-        }
-        return EXIT_FAILURE;
-    }
-
     /* Default: "daemon" mode runs until SIGTERM or SIGINT */
     while (!g_stop) {
         struct timespec ts = {1, 0};

@@ -14,7 +14,6 @@ typedef struct {
  * Initialize the ProcessManager table according to the selected profile:
  *   - "default"     : 2 daemon workers (continuous operation)
  *   - "normal-exit" : 1 daemon worker + 1 short worker that exits with code 0
- *   - "crash-test"  : 1 daemon worker + 1 worker that crashes with code 1
  *   - "stubborn"    : 1 daemon worker + 1 worker that ignores SIGTERM
  *
  * Returns 0 on success, -1 on invalid profile or error.

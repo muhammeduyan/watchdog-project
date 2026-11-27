@@ -76,9 +76,6 @@ int process_manager_init(ProcessManager *pm, const char *profile, const char *wo
     } else if (strcmp(selected_profile, "normal-exit") == 0) {
         add_child_spec(pm, "worker-1", "daemon", "");
         add_child_spec(pm, "worker-2", "short", "2");
-    } else if (strcmp(selected_profile, "crash-test") == 0) {
-        add_child_spec(pm, "worker-1", "daemon", "");
-        add_child_spec(pm, "worker-2", "crash", "1");
     } else if (strcmp(selected_profile, "stubborn") == 0) {
         add_child_spec(pm, "worker-1", "daemon", "");
         add_child_spec(pm, "worker-2", "stubborn", "");
@@ -266,15 +263,20 @@ void process_manager_periodic_check(ProcessManager *pm) {
         return;
     }
 
+    /* Reap any pending exited/zombie child before liveness checks */
+    (void)process_manager_handle_sigchld(pm, 0);
+
     for (size_t i = 0; i < pm->count; ++i) {
         ProcessInfo *p = &pm->children[i];
         if (p->state == PROC_RUNNING && p->pid > 0) {
             if (kill(p->pid, 0) == 0 || errno == EPERM) {
                 alive++;
             } else if (errno == ESRCH) {
-                logger_log("WARN", "Periodic check detected missing child '%s' (pid=%ld); reaping",
+                logger_log("WARN",
+                           "Periodic check detected missing child '%s' (pid=%ld); marking terminated",
                            p->name, (long)p->pid);
-                (void)process_manager_handle_sigchld(pm, 0);
+                p->pid = -1;
+                p->state = PROC_TERMINATED;
             }
         }
     }
@@ -351,18 +353,21 @@ void process_manager_shutdown_all(ProcessManager *pm, unsigned int timeout_sec) 
             }
 
             int status = 0;
-            while (waitpid(target, &status, 0) < 0) {
-                if (errno == EINTR) {
-                    continue;
-                }
-                break;
-            }
+            pid_t wret;
+            do {
+                wret = waitpid(target, &status, 0);
+            } while (wret < 0 && errno == EINTR);
 
-            if (WIFSIGNALED(status)) {
-                p->last_term_signal = WTERMSIG(status);
+            if (wret > 0) {
+                if (WIFSIGNALED(status)) {
+                    p->last_term_signal = WTERMSIG(status);
+                    p->last_exit_code = -1;
+                } else if (WIFEXITED(status)) {
+                    p->last_exit_code = WEXITSTATUS(status);
+                    p->last_term_signal = 0;
+                }
+            } else {
                 p->last_exit_code = -1;
-            } else if (WIFEXITED(status)) {
-                p->last_exit_code = WEXITSTATUS(status);
                 p->last_term_signal = 0;
             }
             p->pid = -1;
