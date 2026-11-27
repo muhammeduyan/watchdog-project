@@ -3,7 +3,6 @@ watchdog
 worker
 build/
 *.o
-*.dSYM/
 
 # Runtime / temporary test logs
 watchdog.log

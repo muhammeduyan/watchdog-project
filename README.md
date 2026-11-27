@@ -44,7 +44,7 @@ watchdog-project/
 
 ## 3. Build Instructions
 
-The project compiles cleanly with strict warnings enabled (`-std=c11 -D_XOPEN_SOURCE=700 -Wall -Wextra -Werror -pedantic`) on POSIX systems (Linux and macOS):
+The project compiles cleanly with strict warnings enabled (`-std=c11 -D_XOPEN_SOURCE=700 -Wall -Wextra -Werror -pedantic`) on POSIX systems (Linux / POSIX):
 
 ```bash
 make
@@ -77,7 +77,7 @@ Starts `watchdog` with 2 continuous worker processes (`worker-1`, `worker-2`), l
 Usage: ./watchdog [options]
 Options:
   --log <path>        Log file path (default: watchdog.log)
-  --profile <name>    Worker profile: default | normal-exit | crash-test | stubborn
+  --profile <name>    Worker profile: default | normal-exit | stubborn
   --interval <sec>    Periodic SIGALRM check interval in seconds (default: 5)
   --timeout <sec>     Graceful shutdown timeout before SIGKILL (default: 4)
   -h, --help          Show this help message

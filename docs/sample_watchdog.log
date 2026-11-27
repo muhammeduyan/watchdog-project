@@ -1,53 +1,53 @@
 # --- Run 1: Default Profile (Normal Operation, SIGALRM, SIGKILL Restarts, Limit, SIGUSR1, SIGTERM) ---
-[2026-11-27 00:12:48] [INFO] Watchdog starting (pid=5239, profile=default, log=/var/folders/6s/kq7w3pvj6nldnzfyn9trclc00000gn/T//watchdog_tests.zBfDf0/scenario_main.log)
-[2026-11-27 00:12:48] [INFO] Started child 'worker-1' (mode=daemon) with pid=5241 (restarts=0/3)
-[2026-11-27 00:12:48] [INFO] Started child 'worker-2' (mode=daemon) with pid=5242 (restarts=0/3)
-[2026-11-27 00:12:48] [INFO] Periodic health check timer enabled (interval=2s, SIGALRM)
-[2026-11-27 00:12:50] [CHECK] Periodic health check (SIGALRM): running=2/2
-[2026-11-27 00:12:50] [WARN] Child 'worker-2' (pid=5242) terminated unexpectedly by signal=9 (SIGKILL)
-[2026-11-27 00:12:50] [INFO] Restarting child 'worker-2' (attempt 1/3)
-[2026-11-27 00:12:50] [INFO] Started child 'worker-2' (mode=daemon) with pid=5283 (restarts=1/3)
-[2026-11-27 00:12:50] [WARN] Child 'worker-2' (pid=5283) terminated unexpectedly by signal=9 (SIGKILL)
-[2026-11-27 00:12:50] [INFO] Restarting child 'worker-2' (attempt 2/3)
-[2026-11-27 00:12:50] [INFO] Started child 'worker-2' (mode=daemon) with pid=5298 (restarts=2/3)
-[2026-11-27 00:12:50] [WARN] Child 'worker-2' (pid=5298) terminated unexpectedly by signal=9 (SIGKILL)
-[2026-11-27 00:12:50] [INFO] Restarting child 'worker-2' (attempt 3/3)
-[2026-11-27 00:12:50] [INFO] Started child 'worker-2' (mode=daemon) with pid=5307 (restarts=3/3)
-[2026-11-27 00:12:50] [WARN] Child 'worker-2' (pid=5307) terminated unexpectedly by signal=9 (SIGKILL)
-[2026-11-27 00:12:50] [ERROR] Restart limit (3/3) exceeded for child 'worker-2'; will not restart
-[2026-11-27 00:12:51] [STATUS] === Child Process Status Report (SIGUSR1) | running=1 total=2 ===
-[2026-11-27 00:12:51] [STATUS]   child[1] name=worker-1 mode=daemon pid=5241 state=RUNNING restarts=0/3 last_exit=-1 last_sig=0
-[2026-11-27 00:12:51] [STATUS]   child[2] name=worker-2 mode=daemon pid=-1 state=FAILED_MAX_RESTARTS restarts=3/3 last_exit=-1 last_sig=9
-[2026-11-27 00:12:51] [STATUS] === End of Status Report ===
-[2026-11-27 00:12:51] [INFO] Shutdown signal received (15 / SIGTERM); initiating graceful shutdown
-[2026-11-27 00:12:51] [INFO] Sending SIGTERM to child 'worker-1' (pid=5241)
-[2026-11-27 00:12:51] [INFO] Reaped child 'worker-1' (pid=5241) during shutdown (exit_code=0)
-[2026-11-27 00:12:51] [INFO] All child processes reaped. Watchdog (pid=5239) shutting down cleanly.
+[2026-11-27 18:26:23] [INFO] Watchdog starting (pid=8314, profile=default, log=watchdog.log)
+[2026-11-27 18:26:23] [INFO] Started child 'worker-1' (mode=daemon) with pid=8316 (restarts=0/3)
+[2026-11-27 18:26:23] [INFO] Started child 'worker-2' (mode=daemon) with pid=8317 (restarts=0/3)
+[2026-11-27 18:26:23] [INFO] Periodic health check timer enabled (interval=2s, SIGALRM)
+[2026-11-27 18:26:25] [CHECK] Periodic health check (SIGALRM): running=2/2
+[2026-11-27 18:26:25] [WARN] Child 'worker-2' (pid=8317) terminated unexpectedly by signal=9 (SIGKILL)
+[2026-11-27 18:26:25] [INFO] Restarting child 'worker-2' (attempt 1/3)
+[2026-11-27 18:26:25] [INFO] Started child 'worker-2' (mode=daemon) with pid=8363 (restarts=1/3)
+[2026-11-27 18:26:25] [WARN] Child 'worker-2' (pid=8363) terminated unexpectedly by signal=9 (SIGKILL)
+[2026-11-27 18:26:25] [INFO] Restarting child 'worker-2' (attempt 2/3)
+[2026-11-27 18:26:25] [INFO] Started child 'worker-2' (mode=daemon) with pid=8378 (restarts=2/3)
+[2026-11-27 18:26:26] [WARN] Child 'worker-2' (pid=8378) terminated unexpectedly by signal=9 (SIGKILL)
+[2026-11-27 18:26:26] [INFO] Restarting child 'worker-2' (attempt 3/3)
+[2026-11-27 18:26:26] [INFO] Started child 'worker-2' (mode=daemon) with pid=8387 (restarts=3/3)
+[2026-11-27 18:26:26] [WARN] Child 'worker-2' (pid=8387) terminated unexpectedly by signal=9 (SIGKILL)
+[2026-11-27 18:26:26] [ERROR] Restart limit (3/3) exceeded for child 'worker-2'; will not restart
+[2026-11-27 18:26:26] [STATUS] === Child Process Status Report (SIGUSR1) | running=1 total=2 ===
+[2026-11-27 18:26:26] [STATUS]   child[1] name=worker-1 mode=daemon pid=8316 state=RUNNING restarts=0/3 last_exit=-1 last_sig=0
+[2026-11-27 18:26:26] [STATUS]   child[2] name=worker-2 mode=daemon pid=-1 state=FAILED_MAX_RESTARTS restarts=3/3 last_exit=-1 last_sig=9
+[2026-11-27 18:26:26] [STATUS] === End of Status Report ===
+[2026-11-27 18:26:26] [INFO] Shutdown signal received (15 / SIGTERM); initiating graceful shutdown
+[2026-11-27 18:26:26] [INFO] Sending SIGTERM to child 'worker-1' (pid=8316)
+[2026-11-27 18:26:26] [INFO] Reaped child 'worker-1' (pid=8316) during shutdown (exit_code=0)
+[2026-11-27 18:26:26] [INFO] All child processes reaped. Watchdog (pid=8314) shutting down cleanly.
 
 # --- Run 2: Normal Exit Profile (Normal Exit 0 + SIGINT/Ctrl+C Shutdown) ---
-[2026-11-27 00:12:51] [INFO] Watchdog starting (pid=5335, profile=normal-exit, log=/var/folders/6s/kq7w3pvj6nldnzfyn9trclc00000gn/T//watchdog_tests.zBfDf0/scenario_normal_exit.log)
-[2026-11-27 00:12:51] [INFO] Started child 'worker-1' (mode=daemon) with pid=5337 (restarts=0/3)
-[2026-11-27 00:12:51] [INFO] Started child 'worker-2' (mode=short) with pid=5338 (restarts=0/3)
-[2026-11-27 00:12:51] [INFO] Periodic health check timer enabled (interval=5s, SIGALRM)
-[2026-11-27 00:12:53] [INFO] Child 'worker-2' (pid=5338) exited normally with status 0; no restart needed
-[2026-11-27 00:12:53] [STATUS] === Child Process Status Report (SIGUSR1) | running=1 total=2 ===
-[2026-11-27 00:12:53] [STATUS]   child[1] name=worker-1 mode=daemon pid=5337 state=RUNNING restarts=0/3 last_exit=-1 last_sig=0
-[2026-11-27 00:12:53] [STATUS]   child[2] name=worker-2 mode=short pid=-1 state=EXITED_NORMAL restarts=0/3 last_exit=0 last_sig=0
-[2026-11-27 00:12:53] [STATUS] === End of Status Report ===
-[2026-11-27 00:12:53] [INFO] Shutdown signal received (2 / SIGINT); initiating graceful shutdown
-[2026-11-27 00:12:53] [INFO] Sending SIGTERM to child 'worker-1' (pid=5337)
-[2026-11-27 00:12:53] [INFO] Reaped child 'worker-1' (pid=5337) during shutdown (exit_code=0)
-[2026-11-27 00:12:53] [INFO] All child processes reaped. Watchdog (pid=5335) shutting down cleanly.
+[2026-11-27 18:26:26] [INFO] Watchdog starting (pid=8417, profile=normal-exit, log=watchdog.log)
+[2026-11-27 18:26:26] [INFO] Started child 'worker-1' (mode=daemon) with pid=8419 (restarts=0/3)
+[2026-11-27 18:26:26] [INFO] Started child 'worker-2' (mode=short) with pid=8420 (restarts=0/3)
+[2026-11-27 18:26:26] [INFO] Periodic health check timer enabled (interval=5s, SIGALRM)
+[2026-11-27 18:26:28] [INFO] Child 'worker-2' (pid=8420) exited normally with status 0; no restart needed
+[2026-11-27 18:26:29] [STATUS] === Child Process Status Report (SIGUSR1) | running=1 total=2 ===
+[2026-11-27 18:26:29] [STATUS]   child[1] name=worker-1 mode=daemon pid=8419 state=RUNNING restarts=0/3 last_exit=-1 last_sig=0
+[2026-11-27 18:26:29] [STATUS]   child[2] name=worker-2 mode=short pid=-1 state=EXITED_NORMAL restarts=0/3 last_exit=0 last_sig=0
+[2026-11-27 18:26:29] [STATUS] === End of Status Report ===
+[2026-11-27 18:26:29] [INFO] Shutdown signal received (2 / SIGINT); initiating graceful shutdown
+[2026-11-27 18:26:29] [INFO] Sending SIGTERM to child 'worker-1' (pid=8419)
+[2026-11-27 18:26:29] [INFO] Reaped child 'worker-1' (pid=8419) during shutdown (exit_code=0)
+[2026-11-27 18:26:29] [INFO] All child processes reaped. Watchdog (pid=8417) shutting down cleanly.
 
 # --- Run 3: Stubborn Worker Profile (Graceful Shutdown Timeout + SIGKILL Fallback) ---
-[2026-11-27 00:12:53] [INFO] Watchdog starting (pid=5384, profile=stubborn, log=/var/folders/6s/kq7w3pvj6nldnzfyn9trclc00000gn/T//watchdog_tests.zBfDf0/scenario_stubborn.log)
-[2026-11-27 00:12:53] [INFO] Started child 'worker-1' (mode=daemon) with pid=5386 (restarts=0/3)
-[2026-11-27 00:12:53] [INFO] Started child 'worker-2' (mode=stubborn) with pid=5387 (restarts=0/3)
-[2026-11-27 00:12:53] [INFO] Periodic health check timer enabled (interval=5s, SIGALRM)
-[2026-11-27 00:12:54] [INFO] Shutdown signal received (15 / SIGTERM); initiating graceful shutdown
-[2026-11-27 00:12:54] [INFO] Sending SIGTERM to child 'worker-1' (pid=5386)
-[2026-11-27 00:12:54] [INFO] Sending SIGTERM to child 'worker-2' (pid=5387)
-[2026-11-27 00:12:54] [INFO] Reaped child 'worker-1' (pid=5386) during shutdown (exit_code=0)
-[2026-11-27 00:12:56] [WARN] Child 'worker-2' (pid=5387) did not exit within 2s; sending SIGKILL
-[2026-11-27 00:12:56] [INFO] Reaped child 'worker-2' (pid=5387) after SIGKILL
-[2026-11-27 00:12:56] [INFO] All child processes reaped. Watchdog (pid=5384) shutting down cleanly.
+[2026-11-27 18:26:29] [INFO] Watchdog starting (pid=8471, profile=stubborn, log=watchdog.log)
+[2026-11-27 18:26:29] [INFO] Started child 'worker-1' (mode=daemon) with pid=8473 (restarts=0/3)
+[2026-11-27 18:26:29] [INFO] Started child 'worker-2' (mode=stubborn) with pid=8474 (restarts=0/3)
+[2026-11-27 18:26:29] [INFO] Periodic health check timer enabled (interval=5s, SIGALRM)
+[2026-11-27 18:26:29] [INFO] Shutdown signal received (15 / SIGTERM); initiating graceful shutdown
+[2026-11-27 18:26:29] [INFO] Sending SIGTERM to child 'worker-1' (pid=8473)
+[2026-11-27 18:26:29] [INFO] Sending SIGTERM to child 'worker-2' (pid=8474)
+[2026-11-27 18:26:29] [INFO] Reaped child 'worker-1' (pid=8473) during shutdown (exit_code=0)
+[2026-11-27 18:26:31] [WARN] Child 'worker-2' (pid=8474) did not exit within 2s; sending SIGKILL
+[2026-11-27 18:26:31] [INFO] Reaped child 'worker-2' (pid=8474) after SIGKILL
+[2026-11-27 18:26:31] [INFO] All child processes reaped. Watchdog (pid=8471) shutting down cleanly.

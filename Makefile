@@ -40,4 +40,4 @@ test: all
 	./tests/test_scenarios.sh
 
 clean:
-	rm -rf $(BUILD_DIR) $(TARGET) $(WORKER) *.dSYM
+	rm -rf $(BUILD_DIR) $(TARGET) $(WORKER)
