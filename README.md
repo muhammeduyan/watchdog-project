@@ -2,7 +2,7 @@
 
 **Sakarya University — Software Engineering Department**  
 **2026–2027 System Programming Term Project 1**  
-**Author:** Muhammed Uyan (`B231202376`) — *Individual implementation with instructor permission*  
+**Author:** Muhammed Uyan (`B231202376`)  
 **Repository:** [https://github.com/muhammeduyan/watchdog-project](https://github.com/muhammeduyan/watchdog-project)
 
 ---
